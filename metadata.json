@@ -1,0 +1,6 @@
+{
+  "name": "Alianza Justa Juridica",
+  "description": "Firma de abogados especializada en la protección patrimonial, derecho civil, familia, sucesiones, urbanístico, seguridad social y administración de propiedades.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
