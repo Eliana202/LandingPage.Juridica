@@ -31,78 +31,100 @@ import {
 // Hero image generated dynamically
 import heroLawFirm from '@/src/assets/images/hero_law_firm_1784120488725.jpg';
 
-// Real logo component replicating the uploaded circular emblem with high-contrast gold and navy
-function LogoReal({ className = "w-12 h-12" }: { className?: string }) {
+// Real logo component replicating the uploaded luxury corporate badge with high-contrast gold and navy
+function LogoReal({ className = "w-12 h-12", variant = "full" }: { className?: string; variant?: "icon" | "full" }) {
+  if (variant === "icon") {
+    return (
+      <svg viewBox="0 0 200 200" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="iconBg" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#1e2d42" />
+            <stop offset="100%" stopColor="#08101a" />
+          </radialGradient>
+          <linearGradient id="goldGradIcon" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFEFA6" />
+            <stop offset="35%" stopColor="#DF9119" />
+            <stop offset="70%" stopColor="#B47310" />
+            <stop offset="100%" stopColor="#6C390B" />
+          </linearGradient>
+          <filter id="goldShadowIcon" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#000000" floodOpacity="0.8" filter-units="userSpaceOnUse" />
+          </filter>
+        </defs>
+        
+        {/* Circle backdrop */}
+        <circle cx="100" cy="100" r="92" fill="url(#iconBg)" stroke="url(#goldGradIcon)" strokeWidth="3" />
+        <circle cx="100" cy="100" r="84" stroke="url(#goldGradIcon)" strokeWidth="0.8" strokeDasharray="3 2" opacity="0.6" />
+        
+        {/* Intertwined AJP Monogram in Georgia/Times */}
+        <g filter="url(#goldShadowIcon)">
+          {/* A */}
+          <text x="52" y="118" fontFamily="Georgia, 'Times New Roman', serif" fontSize="58" fontWeight="bold" fontStyle="italic" fill="url(#goldGradIcon)">A</text>
+          {/* J */}
+          <text x="84" y="132" fontFamily="Georgia, 'Times New Roman', serif" fontSize="68" fontWeight="bold" fontStyle="italic" fill="url(#goldGradIcon)">J</text>
+          {/* P */}
+          <text x="120" y="118" fontFamily="Georgia, 'Times New Roman', serif" fontSize="58" fontWeight="bold" fontStyle="italic" fill="url(#goldGradIcon)">P</text>
+        </g>
+        
+        {/* Small sparkle */}
+        <path d="M100,28 Q102,28 102,26 Q102,28 104,28 Q102,28 102,30 Q102,28 100,28" fill="url(#goldGradIcon)" />
+      </svg>
+    );
+  }
+
+  // Full rectangular luxury badge
   return (
-    <svg viewBox="0 0 500 500" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 500 275" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="logoBg" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
-          <stop offset="0%" stopColor="#1e2d42" />
-          <stop offset="100%" stopColor="#08101a" />
+        <radialGradient id="fullBg" cx="50%" cy="38%" r="65%">
+          <stop offset="0%" stopColor="#1a2e4c" />
+          <stop offset="100%" stopColor="#050a12" />
         </radialGradient>
-        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FFE59E" />
-          <stop offset="35%" stopColor="#DF9119" />
-          <stop offset="70%" stopColor="#B47310" />
-          <stop offset="100%" stopColor="#6C390B" />
+        <linearGradient id="goldGradFull" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFF2BF" />
+          <stop offset="30%" stopColor="#E5A93B" />
+          <stop offset="50%" stopColor="#FFF9E0" />
+          <stop offset="75%" stopColor="#B27415" />
+          <stop offset="100%" stopColor="#8C5106" />
         </linearGradient>
-        <linearGradient id="lightGold" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#FFF4D0" />
-          <stop offset="100%" stopColor="#E5A623" />
-        </linearGradient>
+        <filter id="goldShadowFull" x="-10%" y="-10%" width="120%" height="120%">
+          <feDropShadow dx="1" dy="3" stdDeviation="3" floodColor="#000000" floodOpacity="0.8" filter-units="userSpaceOnUse" />
+        </filter>
+        <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+          <feDropShadow dx="0" dy="8" stdDeviation="12" floodColor="#000000" floodOpacity="0.9" filter-units="userSpaceOnUse" />
+        </filter>
       </defs>
 
-      {/* Circle Background and Double Golden Borders */}
-      <circle cx="250" cy="250" r="215" fill="url(#logoBg)" stroke="url(#goldGrad)" strokeWidth="8" />
-      <circle cx="250" cy="250" r="198" stroke="url(#goldGrad)" strokeWidth="2.5" strokeDasharray="6 4" opacity="0.75" />
+      {/* Main Card with elegant gold bevel border */}
+      <rect x="15" y="15" width="470" height="245" rx="18" fill="url(#fullBg)" stroke="url(#goldGradFull)" strokeWidth="2.5" filter="url(#cardShadow)" />
+      {/* Nested internal thin gold guideline */}
+      <rect x="22" y="22" width="456" height="231" rx="15" stroke="url(#goldGradFull)" strokeWidth="0.6" fill="none" opacity="0.4" />
 
-      {/* Corporate Skyscrapers (Gestión Inmobiliaria & Activos) */}
-      {/* Front Gold Tower */}
-      <path d="M135 140 L175 175 V335 L135 305 Z" fill="url(#goldGrad)" />
-      {/* Side of Gold Tower (Darker shade) */}
-      <path d="M175 175 L200 150 V300 L175 335 Z" fill="#9C600B" />
-      
-      {/* Back Navy/Blue Tower */}
-      <path d="M200 190 L220 205 V315 L200 300 Z" fill="#1e3453" stroke="url(#goldGrad)" strokeWidth="0.5" />
-      <path d="M220 205 L235 190 V305 L220 315 Z" fill="#132338" />
+      {/* Intertwined AJP monogram */}
+      <g filter="url(#goldShadowFull)">
+        {/* A */}
+        <text x="182" y="112" fontFamily="Georgia, 'Times New Roman', serif" fontSize="76" fontWeight="bold" fontStyle="italic" fill="url(#goldGradFull)">A</text>
+        {/* J */}
+        <text x="224" y="128" fontFamily="Georgia, 'Times New Roman', serif" fontSize="88" fontWeight="bold" fontStyle="italic" fill="url(#goldGradFull)">J</text>
+        {/* P */}
+        <text x="272" y="112" fontFamily="Georgia, 'Times New Roman', serif" fontSize="76" fontWeight="bold" fontStyle="italic" fill="url(#goldGradFull)">P</text>
+      </g>
 
-      {/* Scale of Justice (Respaldo Jurídico) */}
-      {/* Central Pillar */}
-      <rect x="272" y="145" width="8" height="135" fill="url(#goldGrad)" rx="2" />
-      {/* Pedestal Base */}
-      <path d="M255 280 L297 280 L287 270 L265 270 Z" fill="url(#goldGrad)" />
-      <path d="M250 286 L302 286 L297 280 L255 280 Z" fill="url(#goldGrad)" opacity="0.9" />
-      {/* Small ornament on column base */}
-      <circle cx="276" cy="264" r="5" fill="url(#lightGold)" />
-      {/* Top Cap */}
-      <circle cx="276" cy="138" r="8" fill="url(#lightGold)" />
-      {/* Crossbar Beam */}
-      <path d="M210 182 C240 178 270 178 300 182 L342 188 C342 188 342 192 342 192 Q276 186 210 192 Z" fill="url(#goldGrad)" />
-      
-      {/* Left Hanging Plate */}
-      <line x1="225" y1="189" x2="205" y2="242" stroke="url(#goldGrad)" strokeWidth="1.5" />
-      <line x1="225" y1="189" x2="245" y2="242" stroke="url(#goldGrad)" strokeWidth="1.5" />
-      <path d="M198 242 L252 242 C252 242 245 256 225 256 C205 256 198 242 198 242 Z" fill="url(#goldGrad)" />
+      {/* Corporate Typography */}
+      <text x="250" y="162" fontFamily="Georgia, 'Times New Roman', serif" fontSize="21" fontWeight="bold" letterSpacing="4" fill="url(#goldGradFull)" textAnchor="middle" filter="url(#goldShadowFull)">ALIANZA JUSTA</text>
+      <text x="250" y="184" fontFamily="Georgia, 'Times New Roman', serif" fontSize="15.5" fontWeight="bold" letterSpacing="2.5" fill="url(#goldGradFull)" textAnchor="middle" filter="url(#goldShadowFull)">JURÍDICA & PATRIMONIAL</text>
+      <text x="250" y="204" fontFamily="Georgia, 'Times New Roman', serif" fontSize="11" fontWeight="normal" letterSpacing="8" fill="url(#goldGradFull)" textAnchor="middle" opacity="0.95">FIRMA</text>
 
-      {/* Right Hanging Plate */}
-      <line x1="327" y1="189" x2="307" y2="242" stroke="url(#goldGrad)" strokeWidth="1.5" />
-      <line x1="327" y1="189" x2="347" y2="242" stroke="url(#goldGrad)" strokeWidth="1.5" />
-      <path d="M300 242 L354 242 C354 242 347 256 327 256 C307 256 300 242 300 242 Z" fill="url(#goldGrad)" />
+      {/* Double line banner enclosing italicized slogan */}
+      <line x1="125" y1="214" x2="375" y2="214" stroke="url(#goldGradFull)" strokeWidth="1" opacity="0.8" />
+      <text x="250" y="228" fontFamily="Georgia, 'Times New Roman', serif" fontSize="10" fontStyle="italic" fill="url(#goldGradFull)" textAnchor="middle" letterSpacing="0.5">Su firma de confianza en Derecho y Patrimonio</text>
+      <line x1="125" y1="237" x2="375" y2="237" stroke="url(#goldGradFull)" strokeWidth="1" opacity="0.8" />
 
-      {/* Patrimony / Property Roof (Sits at the base) */}
-      {/* Roof structure (gold outline) */}
-      <path d="M245 235 L380 345 L365 358 L245 258 L125 358 L110 345 Z" fill="url(#goldGrad)" />
-      {/* Roof body (Dark fill overlapping background) */}
-      <path d="M245 258 L365 358 H125 Z" fill="#08101a" />
-      
-      {/* Illuminated Golden Square Window */}
-      <rect x="230" y="295" width="30" height="30" fill="url(#lightGold)" rx="2" />
-      {/* Window panes dividers */}
-      <line x1="245" y1="295" x2="245" y2="325" stroke="#08101a" strokeWidth="2" />
-      <line x1="230" y1="310" x2="260" y2="310" stroke="#08101a" strokeWidth="2" />
-
-      {/* Decorative Wave at the base */}
-      <path d="M100 370 C180 345 320 345 400 370 C340 385 160 385 100 370 Z" fill="url(#goldGrad)" />
+      {/* Corner Sparkles */}
+      {/* Bottom Right Sparkle */}
+      <path d="M430,225 Q433,225 433,222 Q433,225 436,225 Q433,225 433,228 Q433,225 430,225" fill="url(#goldGradFull)" />
+      {/* Top Left Sparkle */}
+      <path d="M60,50 Q62,50 62,48 Q62,50 64,50 Q62,50 62,52 Q62,50 60,50" fill="url(#goldGradFull)" opacity="0.7" />
     </svg>
   );
 }
@@ -352,7 +374,7 @@ _Mensaje enviado automáticamente desde la Landing Page Oficial._`;
             {/* Logo and Brand Name */}
             <div className="flex items-center space-x-3 cursor-pointer group" onClick={() => scrollToSection('inicio')}>
               <div className="relative flex items-center justify-center w-12 h-12 bg-gradient-to-br from-navy-950 to-slate-950 border border-gold-500/30 rounded-lg shadow-md group-hover:border-gold-400 transition-all">
-                <LogoReal className="w-10 h-10" />
+                <LogoReal className="w-10 h-10" variant="icon" />
               </div>
               <div className="flex flex-col">
                 <span className="text-sm font-bold uppercase tracking-wider text-gold-400 font-serif leading-tight group-hover:text-gold-300 transition-colors">ALIANZA JUSTA</span>
@@ -467,7 +489,7 @@ _Mensaje enviado automáticamente desde la Landing Page Oficial._`;
                 transition={{ duration: 0.6, delay: 0.1 }}
                 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-serif tracking-tight text-white leading-tight"
               >
-                FIRMA ALIANZA JUSTA <br />
+                FIRMA - ALIANZA JUSTA <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-amber-500">
                   Jurídica & Patrimonial
                 </span>
@@ -525,9 +547,7 @@ _Mensaje enviado automáticamente desde la Landing Page Oficial._`;
                 className="relative bg-gradient-to-br from-navy-950 to-slate-950 border border-gold-900/40 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6"
               >
                 <div className="flex flex-col items-center border-b border-gold-900/20 pb-5 text-center">
-                  <LogoReal className="w-20 h-20 mb-2 drop-shadow-lg animate-float" />
-                  <h3 className="text-base font-serif font-bold text-gold-400 tracking-widest uppercase">ALIANZA JUSTA</h3>
-                  <p className="text-[10px] text-slate-400 uppercase tracking-widest">Jurídica & Patrimonial</p>
+                  <LogoReal className="w-full max-w-[280px] h-auto mb-2 drop-shadow-lg animate-float" variant="full" />
                 </div>
 
                 <div className="space-y-4">
@@ -1184,7 +1204,7 @@ _Mensaje enviado automáticamente desde la Landing Page Oficial._`;
             <div className="md:col-span-5 space-y-4">
               <div className="flex items-center space-x-3">
                 <div className="flex items-center justify-center w-10 h-10 bg-navy-950 border border-gold-500/30 rounded-lg p-0.5">
-                  <LogoReal className="w-full h-full" />
+                  <LogoReal className="w-full h-full" variant="icon" />
                 </div>
                 <div className="flex flex-col">
                   <span className="text-xs font-bold uppercase tracking-wider text-gold-400 font-serif leading-tight">ALIANZA JUSTA</span>
