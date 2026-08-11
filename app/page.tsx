@@ -241,14 +241,14 @@ const SERVICES = [
   },
   {
     id: 7,
-    title: 'Gestión & Administración de Activos e Inmuebles',
+    title: 'Venta de Inmuebles & Gestión Patrimonial',
     icon: TrendingUp,
-    short: 'Control operativo, recaudo y filtro jurídico de inquilinos.',
-    description: 'Administración sofisticada de sus propiedades de renta o inversión para garantizar su valorización y flujo constante.',
+    short: 'Control operativo y filtro jurídico para venta de Inmuebles.',
+    description: 'Ofrecemos un servicio de comercialización integral diseñado para proteger las partes en cada étapa de la transacción.',
     bullets: [
-      'Control operativo: Custodia, mantenimiento preventivo y valorización estratégica de propiedades.',
-      'Gestión de recaudo: Control estricto de cánones de arrendamiento, cuotas de administración y obligaciones fiscales.',
-      'Filtro jurídico: Selección rigurosa de arrendatarios mediante estudios de riesgo, solvencia y elaboración de contratos blindados con pólizas.'
+      '1. Estudio de titulos y diágnostico previo: Revisión exhaustiva de la tradición del inmueble.',
+      '2. Libertad y grávamenes antes de salir al mercado para garantizar una venta rápida y sin sorpresas.',
+      '3. Acompañamiento Notarial y de Registro.'
     ]
   }
 ];
